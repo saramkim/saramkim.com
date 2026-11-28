@@ -20,21 +20,11 @@ export default function Home() {
             <br />
             <span>자막만 내 방식대로.</span>
           </h1>
-          <nav id='products' aria-label='영상에 맞는 제품 선택' className='product-picker'>
-            <Link href='/play-plus'>
-              <span>쿠팡플레이에서</span>
-              <strong>Play Plus</strong>
-            </Link>
-            <a href={webSubtitleUrl}>
-              <span>다른 웹 영상에서</span>
-              <strong>WebSubtitle</strong>
-            </a>
-          </nav>
         </div>
         <HeroPlayer />
       </section>
 
-      <section className='site-container products-section' aria-labelledby='products-title'>
+      <section id='products' className='site-container products-section' aria-labelledby='products-title'>
         <h2 id='products-title' className='product-section-heading'>제품별 기능</h2>
         <article className='product-feature product-feature-play' aria-labelledby='play-title'>
           <div className='product-identity' data-theme='dark'>

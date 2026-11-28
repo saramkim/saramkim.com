@@ -237,7 +237,7 @@ A single centred container (max 1280px) has side gutters of 16px, 24px from 640p
 
 Vertical rhythm is set per section rather than from a strict scale: product sections open with about 112px above, help and support sections run 80px above and 112px below, and page shells use 64px rising to 96px. Phones roughly halve these. Two breakpoints drive most changes (1023px and 767px); a third, `(hover: none) and (pointer: coarse)`, swaps "install in Chrome" links for a note that the extensions install from desktop Chrome.
 
-The home hero fills the first viewport (`max(40rem, 100svh - 4rem)`) with the player at its foot. Two equal-width links below the headline pair each viewing context with its product. On phones they stay side by side and the player follows them.
+The home hero fills the first viewport (`max(40rem, 100svh - 4rem)`) with the player at its foot. On phones the player follows the headline, with the product section immediately below.
 
 Anchored targets scroll with a 6rem margin to clear the sticky header.
 

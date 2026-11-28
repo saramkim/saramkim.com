@@ -293,35 +293,6 @@
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
   }
-  .product-picker {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    max-width: 26rem;
-    margin-top: 2rem;
-  }
-  .product-picker a {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--color-line-strong);
-    border-radius: 0.375rem;
-    background: var(--color-surface);
-  }
-  .product-picker a:hover,
-  .product-picker a:focus-visible {
-    border-color: var(--color-accent-text);
-  }
-  .product-picker span {
-    font-size: 0.875rem;
-    color: var(--color-body);
-  }
-  .product-picker strong {
-    font-size: 1.125rem;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
   .home-title {
     margin-top: clamp(2.5rem, 7vh, 5rem);
     font-size: min(11vw, 7.25rem);
