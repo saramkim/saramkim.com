@@ -304,16 +304,6 @@
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
   }
-  .hero-topline {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  .hero-note {
-    font-size: 0.875rem;
-    color: var(--color-muted);
-  }
   .home-title {
     margin-top: clamp(2.5rem, 7vh, 5rem);
     font-size: min(11vw, 7.25rem);
@@ -506,24 +496,12 @@
     padding-bottom: 4rem;
   }
   .product-section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 1rem;
     margin-bottom: 2.5rem;
-  }
-  .product-section-heading h2 {
     font-size: clamp(2.25rem, 5vw, 3.75rem);
     line-height: 1.15;
     letter-spacing: -0.045em;
     font-weight: 700;
     word-break: keep-all;
-  }
-  .product-section-heading > p {
-    flex: none;
-    padding-bottom: 0.5rem;
-    color: var(--color-muted);
-    font-size: 0.9375rem;
   }
   .product-feature {
     --product: var(--color-accent);
@@ -577,11 +555,6 @@
     font-weight: 700;
     letter-spacing: -0.05em;
     color: var(--color-ink);
-  }
-  .product-tile-description {
-    margin-top: 0.3rem;
-    font-size: 0.9375rem;
-    color: var(--color-body);
   }
   .product-mark {
     display: inline-flex;
@@ -663,26 +636,6 @@
     line-height: 1.8;
     color: var(--color-body);
     word-break: keep-all;
-  }
-  /* A plain feature list, not chips: nothing here is clickable. */
-  .feature-tags {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem 1.5rem;
-    max-width: 26rem;
-    margin-top: 1.75rem;
-  }
-  .feature-tags li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9375rem;
-    color: var(--color-ink);
-    word-break: keep-all;
-  }
-  .feature-tags svg {
-    flex: none;
-    color: var(--color-muted);
   }
   .product-actions {
     display: flex;
@@ -805,10 +758,10 @@
     grid-template-columns: 1.5fr 0.75fr 0.85fr 1.25fr;
     gap: 2rem;
   }
-  .footer-brand > p {
-    margin-top: 0.75rem;
-    color: var(--color-muted);
-    font-size: 0.875rem;
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
   }
   .footer-brand .text-link {
     margin-top: 0.5rem;
@@ -835,9 +788,6 @@
     color: var(--color-accent-text);
   }
   .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
     margin-top: 3rem;
     color: var(--color-muted);
     font-size: 0.8125rem;
@@ -1018,25 +968,6 @@
     padding-top: 3.5rem;
     margin-top: 4.5rem;
   }
-  .principle-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-    margin-top: 2.5rem;
-  }
-  .principle-grid h3 {
-    margin-top: 1.25rem;
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .principle-grid p {
-    color: var(--color-body);
-    font-size: 0.9375rem;
-    line-height: 1.8;
-    margin-top: 0.75rem;
-    word-break: keep-all;
-  }
   .story-links {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1087,9 +1018,6 @@
       padding-top: 1.5rem;
       padding-bottom: 3.5rem;
     }
-    .hero-note {
-      display: none;
-    }
     .home-title {
       margin-top: 2.5rem;
     }
@@ -1110,9 +1038,6 @@
       padding-bottom: 2rem;
     }
     .product-section-heading {
-      flex-direction: column;
-      align-items: start;
-      gap: 0.5rem;
       margin-bottom: 2rem;
     }
     .product-feature {
@@ -1167,8 +1092,6 @@
       grid-column: 1 / -1;
     }
     .footer-bottom {
-      flex-direction: column;
-      gap: 0.5rem;
       margin-top: 2rem;
     }
     .product-hero {
@@ -1202,13 +1125,6 @@
     }
     .about-monogram {
       display: none;
-    }
-    .principle-grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-    .principle-grid h3 {
-      margin-top: 0.75rem;
     }
     .story-links {
       grid-template-columns: 1fr;

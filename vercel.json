@@ -3,6 +3,11 @@
   "installCommand": "corepack yarn install --immutable",
   "redirects": [
     {
+      "source": "/blog/hello-world",
+      "destination": "https://www.saramkim.com/about",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

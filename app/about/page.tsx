@@ -7,18 +7,13 @@ import { contactEmail } from '@lib/products';
 import { BrandIcon } from '@components/brand';
 
 const description =
-  '일상에서 마주친 불편을 해결하는 제품과 도구를 만드는 김사람. 제품을 만드는 생각과 과정, 글을 소개합니다.';
+  '김사람이라는 이름을 쓰는 이유와 Play Plus, WebSubtitle을 만들면서 겪은 일들.';
 export const metadata = pageMetadata({
   title: '만드는 사람',
   socialTitle: '만드는 사람 | saramkim',
   description,
   path: '/about',
 });
-const principles = [
-  { name: '문제부터 봅니다', description: '기능보다 먼저, 사용자가 실제로 해결하려는 문제를 찾습니다.' },
-  { name: '이유를 갖고 만듭니다', description: '관성으로 만들지 않고 모든 선택에 분명한 이유를 둡니다.' },
-  { name: '명료하게 정리합니다', description: '코드와 화면, 메시지를 이해하기 쉬운 형태로 정리합니다.' },
-];
 
 export default function AboutPage() {
   const posts = getBlogPosts();
@@ -32,9 +27,9 @@ export default function AboutPage() {
             김사람입니다.
           </h1>
           <p className='page-description'>
-            일상에서 마주친 불편을 해결하는 제품과 도구를 만듭니다. 직접 사용하고,
-            쓰는 사람의 경험을 바탕으로 꾸준히 다듬습니다.
+            흔한 성인 ‘김’에 ‘사람’을 붙여 지은 이름입니다. 화면 너머에 있는 저도 당신과 같은 한 사람이라는 뜻을 담았습니다.
           </p>
+          <p className='mt-4 text-lg leading-8 text-body'>만나서 반갑습니다.</p>
           <div className='mt-8 flex flex-wrap gap-6'>
             <a href='https://github.com/saramkim' className='text-link'>
               GitHub <ArrowUpRight size={17} aria-hidden='true' />
@@ -49,25 +44,11 @@ export default function AboutPage() {
           <BrandIcon />
         </div>
       </header>
-      <section className='about-section' aria-labelledby='principles-title'>
-        <h2 id='principles-title' className='section-title'>
-          만들 때 지키려는 세 가지
-        </h2>
-        <div className='principle-grid'>
-          {principles.map((principle, i) => (
-            <article key={principle.name}>
-              <span className='index-number'>0{i + 1}</span>
-              <h3>{principle.name}</h3>
-              <p>{principle.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
       <section className='about-section' aria-labelledby='stories-title'>
         <div className='section-heading'>
           <div>
             <h2 id='stories-title' className='section-title'>
-              제품 뒤의 이야기
+              만들면서 겪은 일
             </h2>
           </div>
           <Link href='/projects' className='text-link'>
@@ -78,14 +59,14 @@ export default function AboutPage() {
           <Link href='/projects/play-plus' className='help-link'>
             <div>
               <strong>Play Plus</strong>
-              <span>영상 시청과 언어 학습을 연결하기까지</span>
+              <span>한 문장을 다시 들으려고 재생 막대를 앞뒤로 옮기는 게 번거로웠습니다. 그래서 자막을 누르면 그 장면으로 돌아가게 했습니다.</span>
             </div>
             <ArrowRight size={19} aria-hidden='true' />
           </Link>
           <Link href='/projects/websubtitle' className='help-link'>
             <div>
               <strong>WebSubtitle</strong>
-              <span>웹 영상에 원하는 자막을 더하기까지</span>
+              <span>자막 파일은 있는데 영상을 보던 사이트에는 파일을 열 곳이 없었습니다. 그 자막을 영상 위에 띄우는 일부터 시작했습니다.</span>
             </div>
             <ArrowRight size={19} aria-hidden='true' />
           </Link>
@@ -95,7 +76,7 @@ export default function AboutPage() {
         <div className='section-heading'>
           <div>
             <h2 id='writing-title' className='section-title'>
-              생각을 남기는 곳
+              쓴 글
             </h2>
           </div>
           <Link href='/blog' className='text-link'>
