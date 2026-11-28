@@ -7,7 +7,6 @@ import {
   Captions,
   FileText,
   Info,
-  Monitor,
   Repeat2,
 } from 'lucide-react';
 import { JsonLd } from '@components/json-ld';
@@ -72,20 +71,16 @@ export default function PlayPlusPage() {
               <br />
               <span>언어 공부가 됩니다.</span>
             </h1>
-            <p className='hero-description max-w-xl'>두 언어로 이해하고, 반복해서 듣고, 문장을 저장하세요.</p>
+            <p className='hero-description max-w-xl'>영어와 한국어 자막을 함께 켜고, 잘 안 들린 대사만 다시 들어 보세요.</p>
             <div className='product-actions'>
               <a href={playPlusStoreUrl} className='button-primary install-link'>
                 Chrome에 Play Plus 설치 <ArrowUpRight size={17} aria-hidden='true' />
               </a>
-              <p className='install-note'>
-                <Monitor size={16} aria-hidden='true' />
-                PC의 Chrome에서 설치할 수 있어요
-              </p>
-              <a href='#features' className='text-link'>
-                기능 살펴보기 <ArrowRight size={16} aria-hidden='true' />
-              </a>
+              <Link href='/play-plus/guide#watch' className='text-link underline'>
+                자막 두 개 띄우는 법
+              </Link>
             </div>
-            <p className='mt-5 text-sm leading-6 text-muted'>데스크톱 Chrome · 쿠팡플레이 전용</p>
+            <p className='mt-5 text-sm leading-6 text-muted'>PC의 Chrome에서 설치해 쿠팡플레이에서 사용합니다.</p>
           </div>
           {/* A drawn screen, not a capture: the site's dark "screen" with Play Plus's two subtitle lines. */}
           <div className='play-screen' data-theme='dark' aria-hidden='true'>
@@ -99,10 +94,7 @@ export default function PlayPlusPage() {
         </div>
       </section>
       <section id='features' className='site-container py-16 md:py-24' aria-labelledby='features-title'>
-        <div className='product-section-heading'>
-          <h2 id='features-title'>필요한 만큼, 내 방식대로</h2>
-          <p>시청과 복습 사이를 연결합니다.</p>
-        </div>
+        <h2 id='features-title' className='product-section-heading'>자막과 구간 반복</h2>
         <ul className='feature-list'>
           {features.map(({ icon: Icon, title, description: body }) => (
             <li key={title}>
@@ -149,7 +141,7 @@ export default function PlayPlusPage() {
       <section id='support' className='site-container support-section' aria-labelledby='support-title'>
         <div>
           <h2 id='support-title' className='section-title'>
-            잘 쓰실 수 있도록.
+            도움말과 문의
           </h2>
           <p className='mt-5 max-w-lg leading-8 text-body'>
             문제가 생겼거나 개선할 점이 있다면 이메일로 알려주세요. 설치한 확장 프로그램 버전과 문제가 생긴

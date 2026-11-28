@@ -66,7 +66,7 @@ assert.ok(backupPolicy.includes('href="/worktrace"'), 'Backup policy must link t
 
 const requiredRoutes = [
   '', 'play-plus', 'about', 'projects', 'projects/play-plus', 'projects/websubtitle',
-  'blog', 'blog/hello-world', 'blog/language-still-matters', 'blog/think-or-vanish',
+  'blog', 'blog/language-still-matters', 'blog/think-or-vanish',
   'play-plus/privacy', 'play-plus/guide', 'play-plus/updates/2.0', 'worktrace', 'worktrace/privacy',
 ];
 for (const route of requiredRoutes) {
@@ -106,7 +106,7 @@ for (const route of guideRoutes) {
 assert.ok(guidePage.includes('href="/play-plus/updates/2.0"'), 'Guide must link to the update notes');
 assert.ok(updatePage.includes('href="/play-plus/guide"'), 'Update notes must link to the guide');
 assert.ok(!fs.existsSync(path.join(outputDirectory, 'play-plus', 'updates.html')), 'No version index page exists yet');
-for (const route of ['relay', 'relay/privacy']) {
+for (const route of ['relay', 'relay/privacy', 'blog/hello-world']) {
   assert.ok(!fs.existsSync(path.join(outputDirectory, `${route}.html`)), `Retired page must not be exported: ${route}`);
   assert.ok(!sitemap.includes(`<loc>https://www.saramkim.com/${route}</loc>`), `Retired page must not appear in sitemap: ${route}`);
 }

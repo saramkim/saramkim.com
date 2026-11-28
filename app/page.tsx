@@ -1,18 +1,5 @@
 import Link from 'next/link';
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Bookmark,
-  Captions,
-  FileText,
-  Languages,
-  Monitor,
-  Repeat2,
-  ScrollText,
-  Search,
-  SlidersHorizontal,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Monitor } from 'lucide-react';
 import { HeroPlayer, ScreenBackdrop } from '@components/hero-player';
 import { ProductMark } from '@components/product-mark';
 import { BrandIcon } from '@components/brand';
@@ -27,31 +14,28 @@ export default function Home() {
       <section className='home-hero' data-theme='dark'>
         <ScreenBackdrop />
         <div className='site-container hero-content'>
-          <div className='hero-topline'>
-            <p className='eyebrow'>Independent tools by saramkim</p>
-            <span className='hero-note'>작은 도구로, 더 편한 일상</span>
-          </div>
+          <p className='eyebrow'>Chrome 확장 프로그램</p>
           <h1 className='home-title'>
             보던 영상 그대로,
             <br />
             <span>자막만 내 방식대로.</span>
           </h1>
-          <p className='hero-description'>
-            원하는 자막을 찾아 입히고, 두 언어로 함께 보고, 놓친 문장은 다시 들으세요.
-            <br className='hidden sm:block' /> 보던 사이트에서 켜는 Chrome 확장 프로그램입니다.
-          </p>
-          <a href='#products' className='button-primary mt-8'>
-            제품 살펴보기 <ArrowDown size={17} aria-hidden='true' />
-          </a>
+          <nav id='products' aria-label='영상에 맞는 제품 선택' className='product-picker'>
+            <Link href='/play-plus'>
+              <span>쿠팡플레이에서</span>
+              <strong>Play Plus</strong>
+            </Link>
+            <a href={webSubtitleUrl}>
+              <span>다른 웹 영상에서</span>
+              <strong>WebSubtitle</strong>
+            </a>
+          </nav>
         </div>
         <HeroPlayer />
       </section>
 
-      <section id='products' className='site-container products-section' aria-labelledby='products-title'>
-        <div className='product-section-heading'>
-          <h2 id='products-title'>어떤 영상을 보고 있나요?</h2>
-          <p>쿠팡플레이라면 Play Plus, 다른 웹 영상이라면 WebSubtitle.</p>
-        </div>
+      <section className='site-container products-section' aria-labelledby='products-title'>
+        <h2 id='products-title' className='product-section-heading'>제품별 기능</h2>
         <article className='product-feature product-feature-play' aria-labelledby='play-title'>
           <div className='product-identity' data-theme='dark'>
             <div className='product-tile-top'>
@@ -72,43 +56,15 @@ export default function Home() {
             </div>
             <div className='product-tile-brand'>
               <ProductMark product='play-plus' />
-              <div>
-                <p className='product-tile-name'>Play Plus</p>
-                <p className='product-tile-description'>시청을 공부로 이어주는 도구</p>
-              </div>
+              <p className='product-tile-name'>Play Plus</p>
             </div>
           </div>
           <div className='product-description'>
-            <h3 id='play-title'>
-              놓친 한 문장까지,
-              <br />내 속도로.
-            </h3>
+            <h3 id='play-title'>놓친 대사 다시 듣기</h3>
             <p className='product-body'>
-              쿠팡플레이에서 두 언어의 자막을 함께 보고, 필요한 구간을 반복하고, 기억할 문장을 저장하세요. 자막 파일
-              등록과 표시 설정, 재생 속도와 단축키까지 내 방식에 맞출 수 있습니다.
+              쿠팡플레이에서 영어와 한국어 자막을 함께 볼 수 있습니다. 목록에서 자막을 누르면 그 장면으로 돌아갑니다.
+              잘 안 들린 대사는 반복해서 듣고, 다시 볼 문장은 저장해 두세요.
             </p>
-            <ul className='feature-tags' aria-label='Play Plus 주요 기능'>
-              <li>
-                <Captions size={16} aria-hidden='true' />
-                이중 자막
-              </li>
-              <li>
-                <Repeat2 size={16} aria-hidden='true' />
-                구간 반복
-              </li>
-              <li>
-                <Bookmark size={16} aria-hidden='true' />
-                자막 저장
-              </li>
-              <li>
-                <ScrollText size={16} aria-hidden='true' />
-                전체 자막 탐색
-              </li>
-              <li>
-                <FileText size={16} aria-hidden='true' />
-                자막 파일 등록
-              </li>
-            </ul>
             <div className='product-actions'>
               <Link href='/play-plus' className='button-primary'>
                 Play Plus 알아보기 <ArrowRight size={17} aria-hidden='true' />
@@ -135,44 +91,19 @@ export default function Home() {
               </div>
               <p>14</p>
               <p>00:03:12,400 --&gt; 00:03:15,100</p>
-              <p className='visual-line mt-2'>보던 곳에서, 바로.</p>
+              <p className='visual-line mt-2'>기차가 곧 도착합니다.</p>
             </div>
             <div className='product-tile-brand'>
               <ProductMark product='websubtitle' />
-              <div>
-                <p className='product-tile-name'>WebSubtitle</p>
-                <p className='product-tile-description'>보고 있는 영상에, 원하는 자막</p>
-              </div>
+              <p className='product-tile-name'>WebSubtitle</p>
             </div>
           </div>
           <div className='product-description'>
-            <h3 id='web-title'>
-              자막이 없거나 안 맞을 때,
-              <br />
-              보던 곳에서 바로.
-            </h3>
+            <h3 id='web-title'>내 자막으로 웹 영상 보기</h3>
             <p className='product-body'>
-              지원되는 웹 영상에서 자막을 검색하거나 내 파일을 열어 바로 입히세요. 싱크와 표시 방식을 영상에 맞춰
-              조절하고, 브라우저 안에서 다른 언어로 번역할 수도 있습니다.
+              지원되는 웹 영상에서 자막 파일을 열거나 자막을 검색해 띄울 수 있습니다.
+              대사보다 자막이 먼저 나오면 시간을 맞추고, 번역이 필요하면 브라우저 안에서 다른 언어로 바꿔 보세요.
             </p>
-            <ul className='feature-tags' aria-label='WebSubtitle 주요 기능'>
-              <li>
-                <Search size={16} aria-hidden='true' />
-                자막 검색
-              </li>
-              <li>
-                <FileText size={16} aria-hidden='true' />
-                자막 파일 열기
-              </li>
-              <li>
-                <SlidersHorizontal size={16} aria-hidden='true' />
-                싱크·표시 조절
-              </li>
-              <li>
-                <Languages size={16} aria-hidden='true' />
-                기기 내 번역
-              </li>
-            </ul>
             <div className='product-actions'>
               <a href={webSubtitleUrl} className='button-primary'>
                 WebSubtitle 사이트 <ArrowUpRight size={17} aria-hidden='true' />
@@ -194,7 +125,6 @@ export default function Home() {
           <h2 id='help-title' className='section-title'>
             사용하다 막히셨나요?
           </h2>
-          <p className='mt-4 max-w-md leading-7 text-body'>제품에 맞는 문의 경로를 안내해 드릴게요.</p>
         </div>
         <div className='help-links'>
           <Link href='/play-plus#support' className='help-link'>
@@ -221,7 +151,7 @@ export default function Home() {
           </div>
           <div className='maker-copy'>
             <h2>안녕하세요, 김사람입니다.</h2>
-            <p>직접 겪은 불편에서 출발해, 계속 쓰고 싶은 제품과 도구를 만듭니다.</p>
+            <p>제가 만든 것들과 만들면서 든 생각을 여기에 남깁니다.</p>
           </div>
           <Link href='/about' className='text-link'>
             만드는 사람과 기록 <ArrowRight size={17} aria-hidden='true' />

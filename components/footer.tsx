@@ -11,7 +11,6 @@ const Footer = () => (
           <Link href='/' className='inline-block rounded-sm'>
             <Wordmark />
           </Link>
-          <p>작은 도구로, 더 편한 일상.</p>
           <a href={`mailto:${contactEmail}`} className='text-link'>
             {contactEmail}
           </a>
@@ -39,10 +38,7 @@ const Footer = () => (
           <Link href='/worktrace'>개인용 앱 안내</Link>
         </nav>
       </div>
-      <div className='footer-bottom'>
-        <span>© {new Date().getFullYear()} saramkim</span>
-        <span>독립적으로 만들고, 꾸준히 다듬습니다.</span>
-      </div>
+      <p className='footer-bottom'>© {new Date().getFullYear()} saramkim</p>
     </div>
   </footer>
 );

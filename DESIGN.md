@@ -233,11 +233,11 @@ A near-black and warm-white neutral ramp with a single yellow voice and two prod
 
 ## Layout
 
-A single centred container (max 1280px) with side gutters of 16px, 24px from 640px and 32px from 1024px. Pages stack full-width bands; inside them, two-column grids split at 1:1 (product tiles, help, about stories) or asymmetric ratios such as 1.15:1 (product hero) and 1.1:1 (support). Feature lists run two across, one below 768px; step and principle grids run three across, one on phones.
+A single centred container (max 1280px) has side gutters of 16px, 24px from 640px and 32px from 1024px. Product tiles, help and about stories use equal columns. The product hero uses a 1.15:1 split and support uses 1.1:1. The Play Plus feature list has two columns and the setup steps have three. Both use one column below 768px.
 
 Vertical rhythm is set per section rather than from a strict scale: product sections open with about 112px above, help and support sections run 80px above and 112px below, and page shells use 64px rising to 96px. Phones roughly halve these. Two breakpoints drive most changes (1023px and 767px); a third, `(hover: none) and (pointer: coarse)`, swaps "install in Chrome" links for a note that the extensions install from desktop Chrome.
 
-The home hero fills the first viewport (`max(40rem, 100svh - 4rem)`) with the player pinned to its foot. On phones it sizes to its content so the player follows the call to action directly.
+The home hero fills the first viewport (`max(40rem, 100svh - 4rem)`) with the player at its foot. Two equal-width links below the headline pair each viewing context with its product. On phones they stay side by side and the player follows them.
 
 Anchored targets scroll with a 6rem margin to clear the sticky header.
 
@@ -283,9 +283,9 @@ A list of full-width link rows, used for support paths and story links.
 ### Product Tiles
 A two-column article per product: a dark identity panel on the left, description on the right. Tiles are not links; their actions are the buttons inside.
 - **Container:** surface background, 1px hairline, 8px radius, clipped. Stacks to one column below 768px.
-- **Identity panel:** always a screen island. Tile Screen background with a radial glow of the product colour at the lower left (26% mix), a mono uppercase category line (product, platform), a vignette, and the product lockup (52px app icon with 14px radius, 28–44px name, short descriptor).
+- The identity panel uses a dark Tile Screen background with a 26% product-colour glow at the lower left. It contains the platform label, a vignette, the 52px app icon and the product name.
 - **Vignette:** a small mock of that product's real UI in Geist Mono: timecode ranges, an A–B loop bracket, SRT cue numbers and timings, then a subtitle pair in Pretendard with the first line in Subtitle Yellow. Product colour marks the loop bracket and the status label. Decorative, hidden from assistive tech.
-- **Description side:** section-sized heading, body copy, a two-column list of features with 16px muted icons (a plain list, styled so it does not look clickable), then the actions row.
+- The description panel names a viewing task and explains how to do it. Product and installation links follow.
 
 ### Hero Player (signature component)
 The home hero's foot is a working preview of a subtitle player.

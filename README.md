@@ -6,7 +6,7 @@ Play Plus와 WebSubtitle의 제품 발견·설치·사용 지원을 중심으로
 
 - `/`: 제품 선택과 제품별 문의 진입점. WebSubtitle 사용 지원은 `websubtitle.com`으로 연결합니다.
 - `/play-plus`: 공개 기능에 한정한 제품 소개, 설치와 문의 안내입니다.
-- `/about`: 제작자 소개, 작업 원칙과 글·제작 사례 진입점입니다.
+- `/about`: 김사람이라는 이름의 유래와 두 제품을 만든 이야기를 소개하고, 제작 기록과 글 목록으로 연결합니다.
 - `/projects`, `/projects/[slug]`: 기존 제품 제작 사례입니다. `/blog`와 기존 글 주소도 유지합니다.
 - `/play-plus/privacy`, `/worktrace`, `/worktrace/privacy`: 기존 정책과 OAuth 앱 안내입니다. 본문·주소·언어 앵커·관련 접근 경로를 보존합니다.
 
