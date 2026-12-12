@@ -154,7 +154,9 @@ export function getBlogPost(slug: string): BlogPost | null {
 }
 
 export function getProjects(): ProjectSummary[] {
-  return listMdxFiles(projectsDirectory).map(parseProjectSummary);
+  return listMdxFiles(projectsDirectory)
+    .map(parseProjectSummary)
+    .sort((a, b) => (b.updated ?? '').localeCompare(a.updated ?? '') || a.slug.localeCompare(b.slug));
 }
 
 export function getProjectBySlug(slug: string): Project | null {

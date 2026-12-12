@@ -30,7 +30,7 @@ export function ThemeToggle() {
       type='button'
       onClick={toggle}
       aria-label='밝은 테마와 어두운 테마 전환'
-      className='theme-toggle inline-flex size-11 items-center justify-center rounded-lg text-body transition-colors hover:bg-raised hover:text-ink'
+      className='theme-toggle'
     >
       <Sun size={20} aria-hidden='true' className='theme-icon-sun' />
       <Moon size={20} aria-hidden='true' className='theme-icon-moon' />

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 
 export const siteName = 'saramkim';
+export const siteTitle = '김사람의 프로젝트와 글 | saramkim';
+export const siteDescription = '읽고 듣는 즐거움을 더하는 도구를 만듭니다. 김사람의 프로젝트 Readmos, Play Plus, WebSubtitle과 개발, 언어, AI에 관한 글을 만나보세요.';
 export const siteUrl = 'https://www.saramkim.com';
 export const defaultOgImage = '/og.png';
 export const playPlusOgImage = '/og/play-plus.png';

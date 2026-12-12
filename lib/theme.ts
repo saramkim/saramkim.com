@@ -4,8 +4,8 @@ export const themeStorageKey = 'theme';
 
 // Browser UI color per theme; matches --color-canvas in app/globals.css.
 export const themeColors: Record<Theme, string> = {
-  light: '#fbfbf8',
-  dark: '#08090b',
+  light: '#fcfaf5',
+  dark: '#201f1d',
 };
 
 /*

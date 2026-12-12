@@ -9,9 +9,19 @@ const home = readOutput('index.html');
 assert.match(home, /<html lang="ko"/, 'Home page must declare Korean as its primary language');
 assert.ok(home.includes('https://www.saramkim.com/'), 'Home page must use the www canonical URL');
 assert.ok(home.includes('https://www.saramkim.com/og.png'), 'Home page must expose the social preview image');
-assert.ok(home.includes('자막만 내 방식대로'), 'Home page must contain the product-focused message');
+const homeBody = home.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] ?? '';
+assert.ok(homeBody.includes('김사람') && homeBody.includes('href="/blog"'), 'Home must introduce the maker and link to the blog');
 assert.ok(home.includes('id="products"') && home.includes('id="help"'), 'Home must provide product and support anchors');
-assert.ok(home.includes('href="/play-plus"') && home.includes('href="https://websubtitle.com/ko"'), 'Home must link to both product destinations');
+const projectIndex = readOutput('projects.html');
+for (const [slug, url] of Object.entries({
+  readmos: 'https://readmos.com/',
+  'play-plus': '/play-plus',
+  websubtitle: 'https://websubtitle.com/ko',
+})) {
+  assert.ok(homeBody.includes(`href="${url}"`), `Home must link to ${slug}`);
+  assert.ok(projectIndex.includes(`href="/projects/${slug}"`), `Projects must include the ${slug} case study`);
+  assert.ok(readOutput(`projects/${slug}.html`).includes(`href="${url}"`), `${slug} must link to its product`);
+}
 assert.ok(!home.includes('5,000') && !home.includes('44 ratings'), 'Home must not advertise historical statistics as current');
 
 const blogPost = readOutput(path.join('blog', 'language-still-matters.html'));
@@ -64,9 +74,16 @@ const backupPolicy = readOutput(path.join('worktrace', 'privacy.html'));
 assert.ok(backupHome.includes('href="/worktrace/privacy"'), 'Backup homepage must link to its privacy policy');
 assert.ok(backupPolicy.includes('href="/worktrace"'), 'Backup policy must link to its homepage');
 
+const contentRoutes = (kind) => fs.readdirSync(path.join('content', kind))
+  .filter((name) => name.endsWith('.mdx'))
+  .map((name) => `${kind}/${name.slice(0, -4)}`);
+const blogIndex = readOutput('blog.html');
+for (const route of contentRoutes('blog')) {
+  assert.ok(blogIndex.includes(`href="/${route}"`), `Blog index must link to ${route}`);
+}
 const requiredRoutes = [
-  '', 'play-plus', 'about', 'projects', 'projects/play-plus', 'projects/websubtitle',
-  'blog', 'blog/language-still-matters', 'blog/think-or-vanish',
+  '', 'play-plus', 'about', 'projects', ...contentRoutes('projects'),
+  'blog', ...contentRoutes('blog'),
   'play-plus/privacy', 'play-plus/guide', 'play-plus/updates/2.0', 'worktrace', 'worktrace/privacy',
 ];
 for (const route of requiredRoutes) {
@@ -75,6 +92,10 @@ for (const route of requiredRoutes) {
   assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`), `${route || 'Home'} must retain its canonical`);
   assert.ok(sitemap.includes(`<loc>${canonical.replace(/\/$/, '')}</loc>`) || sitemap.includes(`<loc>${canonical}</loc>`), `${route || 'Home'} must appear in sitemap`);
   assert.ok(html.includes('id="main-content"'), `${route || 'Home'} must retain the skip-link destination`);
+  for (const [, src] of html.matchAll(/<img\b[^>]*\bsrc="(\/[^"]+)"/g)) {
+    const file = new URL(src, canonical).pathname;
+    assert.ok(fs.existsSync(path.join(outputDirectory, decodeURIComponent(file))), `${route || 'Home'} has a missing image: ${src}`);
+  }
   for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     if (!href.startsWith('/') && !href.startsWith('#')) continue;
     const url = new URL(href.replaceAll('&amp;', '&'), `https://www.saramkim.com/${route}`);

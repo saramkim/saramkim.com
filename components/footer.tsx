@@ -1,46 +1,42 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { contactEmail, webSubtitleUrl } from '@lib/products';
 import { Wordmark } from '@components/brand';
 
-const Footer = () => (
-  <footer className='site-footer'>
-    <div className='site-container'>
-      <div className='footer-grid'>
-        <div className='footer-brand'>
-          <Link href='/' className='inline-block rounded-sm'>
-            <Wordmark />
-          </Link>
-          <a href={`mailto:${contactEmail}`} className='text-link'>
-            {contactEmail}
-          </a>
+export default function Footer() {
+  return (
+    <footer className='site-footer' id='help'>
+      <div className='site-container'>
+        <div className='footer-grid'>
+          <div className='footer-brand'>
+            <Link href='/'><Wordmark /></Link>
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          </div>
+          <nav aria-label='둘러보기'>
+            <h2>둘러보기</h2>
+            <Link href='/projects'>프로젝트</Link>
+            <Link href='/blog'>블로그</Link>
+            <Link href='/about'>소개</Link>
+            <a href='https://github.com/saramkim'>GitHub <ArrowUpRight size={14} aria-hidden='true' /></a>
+          </nav>
+          <nav aria-label='도움말과 문의'>
+            <h2>도움말과 문의</h2>
+            <a href='https://readmos.com/about/'>Readmos 안내 <ArrowUpRight size={14} aria-hidden='true' /></a>
+            <Link href='/play-plus/guide'>Play Plus 사용법</Link>
+            <Link href='/play-plus#support'>Play Plus 문의</Link>
+            <a href={`${webSubtitleUrl}/help`}>WebSubtitle 도움말 <ArrowUpRight size={14} aria-hidden='true' /></a>
+          </nav>
+          <nav aria-label='정책과 앱 안내'>
+            <h2>정책과 앱 안내</h2>
+            <Link href='/play-plus/privacy'>Play Plus 개인정보처리방침</Link>
+            <Link href='/worktrace'>Worktrace Backup</Link>
+          </nav>
         </div>
-        <nav aria-label='제품 및 도움'>
-          <h2 className='footer-heading'>제품</h2>
-          <Link href='/play-plus'>Play Plus</Link>
-          <a href={webSubtitleUrl}>
-            WebSubtitle <ArrowUpRight size={13} aria-hidden='true' />
-          </a>
-          <Link href='/#help'>도움·문의</Link>
-        </nav>
-        <nav aria-label='제작자와 기록'>
-          <h2 className='footer-heading'>만드는 사람</h2>
-          <Link href='/about'>소개</Link>
-          <Link href='/blog'>글</Link>
-          <Link href='/projects'>제작 사례</Link>
-          <a href='https://github.com/saramkim'>
-            GitHub <ArrowUpRight size={13} aria-hidden='true' />
-          </a>
-        </nav>
-        <nav aria-label='개인정보 및 앱 안내'>
-          <h2 className='footer-heading'>개인정보·앱 안내</h2>
-          <Link href='/play-plus/privacy'>Play Plus 개인정보</Link>
-          <Link href='/worktrace'>개인용 앱 안내</Link>
-        </nav>
+        <div className='footer-bottom'>
+          <span>© {new Date().getFullYear()} saramkim</span>
+          <a href='#top'>맨 위로 <ArrowUp size={15} aria-hidden='true' /></a>
+        </div>
       </div>
-      <p className='footer-bottom'>© {new Date().getFullYear()} saramkim</p>
-    </div>
-  </footer>
-);
-
-export default Footer;
+    </footer>
+  );
+}

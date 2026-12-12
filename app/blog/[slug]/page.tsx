@@ -76,6 +76,12 @@ export default async function BlogPostPage({ params }: Props) {
           />
         </div>
       </article>
+      <footer className='article-end'>
+        <Link href='/blog' className='text-link'>
+          <ArrowLeft size={16} aria-hidden='true' /> 모든 글
+        </Link>
+        <Link href='/about' className='text-link'>글쓴이 김사람</Link>
+      </footer>
     </div>
   );
 }
