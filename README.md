@@ -97,7 +97,7 @@ Windows에서는 Turbopack의 PostCSS 자식 프로세스 소켓 연결이 종�
 
 의존성 검증은 `scripts/dependencies.test.mjs`에서 MDX의 인코딩된 언어 이름, glob 증폭 제한, ESLint의 React·접근성·import·TypeScript 진단을 검사합니다. `scripts/mdx.test.mjs`는 실제 콘텐츠 로더를 통해 잘못된 날짜 거부와 윤년·선택 필드 처리를 검증합니다.
 
-`minimatch` [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)의 버전 범위는 `<11.0.1` 전체를 포함하지만, 설명과 [공식 수정](https://github.com/isaacs/minimatch/commit/77a0f5c4b80bdc641c3c930a1d9edf5ad2db57f8)은 `optimizationLevel >= 2`의 `firstPhasePreProcess` / `secondPhasePreProcess`에 관한 것입니다. Next의 React/import 플러그인이 요구하는 3.1.5에는 이 알고리즘이 없습니다. 3.x의 callable API를 보존하고, 현대적인 API를 사용하는 ESLint·config-array·TypeScript 파서 경로만 11.0.3으로 고정했습니다. 테스트가 lockfile의 모든 minimatch 버전과 3.x 구현에 해당 알고리즘이 없음을 검사하므로, 예외가 새 취약 버전을 가리지 않도록 CI에서 테스트와 audit을 함께 실행해야 합니다.
+`minimatch` [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)의 버전 범위는 `<11.0.1` 전체를 포함하지만, 설명과 [공식 수정](https://github.com/isaacs/minimatch/commit/77a0f5c4b80bdc641c3c930a1d9edf5ad2db57f8)은 `optimizationLevel >= 2`의 `firstPhasePreProcess` / `secondPhasePreProcess`에 관한 것입니다. Next의 React/import 플러그인이 요구하는 3.1.5에는 이 알고리즘이 없습니다. 3.x의 callable API를 보존하고, 현대적인 API를 사용하는 ESLint·config-array·TypeScript 파서 경로만 11.0.12으로 고정했습니다. 테스트가 lockfile의 모든 minimatch 버전과 3.x 구현에 해당 알고리즘이 없음을 검사하므로, 예외가 새 취약 버전을 가리지 않도록 CI에서 테스트와 audit을 함께 실행해야 합니다.
 
 이 근거로 advisory ID `1244012`만 audit에서 제외합니다. 기존 `1124334`, `1240992` 예외는 현재 감사에서 보고되지 않아 제거했습니다. 새 권고나 의존성 변경 시 이 판단을 다시 검토합니다. `postcss-selector-parser`는 typography가 6.0.10을 정확히 요구하므로 같은 메이저의 수정 버전 6.1.5로 선택적 고정합니다.
 
