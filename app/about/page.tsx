@@ -1,101 +1,43 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { getBlogPosts } from '@lib/mdx';
-import { formatContentDate } from '@lib/format';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { ContactLinks } from '@components/contact-links';
 import { pageMetadata } from '@lib/metadata';
-import { contactEmail } from '@lib/products';
-import { BrandIcon } from '@components/brand';
 
-const description =
-  '김사람이라는 이름을 쓰는 이유와 Play Plus, WebSubtitle을 만들면서 겪은 일들.';
 export const metadata = pageMetadata({
-  title: '만드는 사람',
-  socialTitle: '만드는 사람 | saramkim',
-  description,
+  title: '소개',
+  socialTitle: '김사람 소개 | saramkim',
+  description: '김사람이라는 이름에 담은 뜻과 Readmos, Play Plus, WebSubtitle을 만든 이야기.',
   path: '/about',
 });
 
 export default function AboutPage() {
-  const posts = getBlogPosts();
   return (
     <div className='site-container page-shell'>
       <header className='about-intro'>
         <div>
-          <h1 className='page-title'>
-            안녕하세요,
-            <br />
-            김사람입니다.
-          </h1>
+          <h1 className='page-title'>김사람입니다<span className='full-stop'>.</span></h1>
           <p className='page-description'>
             흔한 성인 ‘김’에 ‘사람’을 붙여 지은 이름입니다. 화면 너머에 있는 저도 당신과 같은 한 사람이라는 뜻을 담았습니다.
           </p>
-          <p className='mt-4 text-lg leading-8 text-body'>만나서 반갑습니다.</p>
-          <div className='mt-8 flex flex-wrap gap-6'>
-            <a href='https://github.com/saramkim' className='text-link'>
-              GitHub <ArrowUpRight size={17} aria-hidden='true' />
-            </a>
-            <a href={`mailto:${contactEmail}`} className='text-link'>
-              {contactEmail}
-              <ArrowUpRight size={17} aria-hidden='true' />
-            </a>
-          </div>
+          <ContactLinks />
         </div>
-        <div className='about-monogram' aria-hidden='true'>
-          <BrandIcon />
-        </div>
+        <Image className='studio-cat' src='/illustrations/studio.webp' alt='' width={1597} height={974} />
       </header>
-      <section className='about-section' aria-labelledby='stories-title'>
-        <div className='section-heading'>
-          <div>
-            <h2 id='stories-title' className='section-title'>
-              만들면서 겪은 일
-            </h2>
-          </div>
-          <Link href='/projects' className='text-link'>
-            제작 사례 모두 보기 <ArrowRight size={17} aria-hidden='true' />
-          </Link>
-        </div>
-        <div className='story-links'>
-          <Link href='/projects/play-plus' className='help-link'>
-            <div>
-              <strong>Play Plus</strong>
-              <span>한 문장을 다시 들으려고 재생 막대를 앞뒤로 옮기는 게 번거로웠습니다. 그래서 자막을 누르면 그 장면으로 돌아가게 했습니다.</span>
-            </div>
-            <ArrowRight size={19} aria-hidden='true' />
-          </Link>
-          <Link href='/projects/websubtitle' className='help-link'>
-            <div>
-              <strong>WebSubtitle</strong>
-              <span>자막 파일은 있는데 영상을 보던 사이트에는 파일을 열 곳이 없었습니다. 그 자막을 영상 위에 띄우는 일부터 시작했습니다.</span>
-            </div>
-            <ArrowRight size={19} aria-hidden='true' />
-          </Link>
+      <section className='about-chapter'>
+        <h2 className='section-title'>만드는 일</h2>
+        <div>
+          <p>영상에서 한 문장을 다시 들으려고 재생 막대를 이리저리 옮기곤 했습니다. 자막을 눌러 그 장면으로 바로 돌아갈 수 있으면 좋겠다고 생각했습니다. 그렇게 <Link href='/projects/play-plus'>Play Plus</Link>를 만들었습니다.</p>
+          <p>자막 파일이 있어도 열 수 없는 사이트에서는 <Link href='/projects/websubtitle'>WebSubtitle</Link>로 영상 위에 직접 자막을 띄웠습니다.</p>
+          <p><Link href='/projects/readmos'>Readmos</Link>에서는 눈으로 읽는 문장과 입으로 읽는 문장을 연결합니다. 영어 단편을 소리 내어 읽으면 목소리를 따라 읽는 구절이 표시됩니다.</p>
+          <Link className='text-link' href='/projects'>프로젝트 보기 <ArrowRight size={17} aria-hidden='true' /></Link>
         </div>
       </section>
-      <section className='about-section' aria-labelledby='writing-title'>
-        <div className='section-heading'>
-          <div>
-            <h2 id='writing-title' className='section-title'>
-              쓴 글
-            </h2>
-          </div>
-          <Link href='/blog' className='text-link'>
-            모든 글 보기 <ArrowRight size={17} aria-hidden='true' />
-          </Link>
-        </div>
-        <div className='mt-8 divide-y divide-line border-y border-line'>
-          {posts.map((post) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className='article-row group'>
-              <time className='text-sm text-muted' dateTime={post.date}>
-                {formatContentDate(post.date, post.locale)}
-              </time>
-              <div>
-                <h3 className='text-xl font-semibold group-hover:underline'>{post.title}</h3>
-                <p className='mt-2 leading-7 text-body'>{post.excerpt}</p>
-              </div>
-              <ArrowRight className='hidden md:block' size={19} aria-hidden='true' />
-            </Link>
-          ))}
+      <section className='about-chapter'>
+        <h2 className='section-title'>쓰는 일</h2>
+        <div>
+          <p>AI가 영어를 번역해 주는데도 외국어를 배울 이유가 있을까요? 답을 쉽게 얻을 수 있을 때 좋은 질문은 어떻게 찾을까요? 개발을 하면서 마주한 이런 질문들에 대해 씁니다.</p>
+          <Link className='text-link' href='/blog'>블로그 읽기 <ArrowRight size={17} aria-hidden='true' /></Link>
         </div>
       </section>
     </div>

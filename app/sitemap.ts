@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogPosts = getBlogPosts();
   const latestProjectDate = newestDate(projects.map((project) => project.updated));
   const latestBlogDate = newestDate(blogPosts.map((post) => post.updated ?? post.date));
-  const productSiteUpdated = '2026-11-08';
+  const productSiteUpdated = '2026-12-12';
   const latestSiteDate = newestDate([latestProjectDate, latestBlogDate, productSiteUpdated]);
 
   const staticPages: MetadataRoute.Sitemap = [

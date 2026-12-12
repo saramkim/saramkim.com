@@ -8,7 +8,7 @@ import MDXComponents from '@components/mdx-components';
 import { formatContentDate } from '@lib/format';
 import { pageMetadata } from '@lib/metadata';
 import { getProjectBySlug, getProjects } from '@lib/mdx';
-import { webSubtitleUrl } from '@lib/products';
+import { ProjectCover } from '@components/project-cover';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -44,65 +44,50 @@ export default async function ProjectPage({ params }: Props) {
   }
 
   const stats = [
-    project.users ? { label: 'Users', value: project.users } : null,
-    project.rating ? { label: 'Rating', value: project.rating } : null,
-    project.updated
-      ? { label: 'Updated', value: formatContentDate(project.updated, project.locale) }
-      : null,
+    project.users ? { label: '사용자', value: project.users } : null,
+    project.rating ? { label: '평점', value: project.rating } : null,
   ].filter((stat): stat is { label: string; value: string } => stat !== null);
-
-  const links = [
-    project.websiteUrl ? { label: '웹사이트', href: project.websiteUrl } : null,
-    project.storeUrl ? { label: 'Chrome 웹 스토어', href: project.storeUrl } : null,
-  ].filter((link): link is { label: string; href: string } => link !== null);
 
   return (
     <div className='site-container article-shell'>
       <Link href='/projects' className='back-link'>
         <ArrowLeft aria-hidden='true' size={16} />
-        모든 제작 사례
+        모든 프로젝트
       </Link>
 
       <article lang={project.locale}>
         <header className='article-header'>
-          <h1 className='article-title mt-0'>{project.title}</h1>
-          <p className='mt-5 max-w-2xl text-lg leading-8 text-body'>{project.description}</p>
-          <div className='case-product-link'>
-            <p>이 페이지는 제품의 제작 배경과 과정을 담은 기록입니다.</p>
-            {project.slug === 'play-plus' ? (
-              <Link href='/play-plus' className='text-link'>Play Plus 소개·설치·문의 <ArrowUpRight size={16} aria-hidden='true' /></Link>
-            ) : project.slug === 'websubtitle' ? (
-              <a href={webSubtitleUrl} className='text-link'>WebSubtitle 소개·설치·도움말 <ArrowUpRight size={16} aria-hidden='true' /></a>
-            ) : null}
+          <div className='case-intro'>
+            <div>
+              <p className='eyebrow'>{project.meta}</p>
+              <h1 className='article-title'>{project.title}</h1>
+              <p className='project-summary'>{project.description}</p>
+            </div>
+            <ProjectCover slug={slug} />
+          </div>
+          <div className='project-actions'>
+            {project.websiteUrl && (
+              <Link href={project.websiteUrl} className='button-primary'>
+                {project.title} 바로가기 <ArrowUpRight size={16} aria-hidden='true' />
+              </Link>
+            )}
+            {project.storeUrl && (
+              <a href={project.storeUrl} className='text-link install-link'>
+                Chrome 웹 스토어 <ArrowUpRight size={16} aria-hidden='true' />
+              </a>
+            )}
           </div>
           {project.statsAsOf && <p className='mt-8 text-sm leading-6 text-muted'>아래 사용자 수와 평점은 {formatContentDate(project.statsAsOf, project.locale)} 기준의 기록입니다. 현재 정보는 Chrome 웹 스토어에서 확인하세요.</p>}
 
           {stats.length > 0 && (
-            <dl className='mt-9 grid gap-5 border-y border-line py-6 sm:grid-cols-3'>
+            <dl className='mt-5 flex flex-wrap gap-x-12 gap-y-5'>
               {stats.map((stat) => (
                 <div key={stat.label}>
-                  <dt className='stat-label'>{stat.label}</dt>
-                  <dd className='stat-value text-base'>{stat.value}</dd>
+                  <dt className='text-sm text-muted'>{stat.label}</dt>
+                  <dd className='mt-1 font-semibold'>{stat.value}</dd>
                 </div>
               ))}
             </dl>
-          )}
-
-          {links.length > 0 && (
-            <div className='mt-8 flex flex-wrap gap-3'>
-              {links.map((link, index) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target='_blank'
-                  rel='noreferrer'
-                  className={index === 0 ? 'button-primary' : 'button-secondary'}
-                >
-                  {link.label}
-                  <ArrowUpRight aria-hidden='true' size={17} />
-                </a>
-              ))}
-            </div>
           )}
         </header>
 
@@ -113,6 +98,12 @@ export default async function ProjectPage({ params }: Props) {
             options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
           />
         </div>
+        <footer className='article-end'>
+          <Link href='/projects' className='text-link'>
+            <ArrowLeft size={16} aria-hidden='true' /> 모든 프로젝트
+          </Link>
+          {project.updated && <time dateTime={project.updated}>수정 {formatContentDate(project.updated, project.locale)}</time>}
+        </footer>
       </article>
     </div>
   );

@@ -1,4 +1,4 @@
-import { defaultOgImage, siteName, siteUrl } from './metadata';
+import { defaultOgImage, siteDescription, siteName, siteUrl } from './metadata';
 import { playPlusStoreUrl } from './products';
 
 // Only facts the pages already state. No ratings, review counts or prices: those must not be invented, and the
@@ -18,7 +18,7 @@ export const websiteSchema = {
   name: siteName,
   url: absolute('/'),
   inLanguage: 'ko-KR',
-  description: '보던 영상 그대로, 자막만 내 방식대로. Play Plus와 WebSubtitle의 제품 소개, 설치와 사용 지원.',
+  description: siteDescription,
   publisher: maker,
 };
 

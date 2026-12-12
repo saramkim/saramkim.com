@@ -5,15 +5,13 @@ import { GeistMono } from 'geist/font/mono';
 import Header from '@components/header';
 import Footer from '@components/footer';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { siteUrl } from '@lib/metadata';
+import { siteDescription, siteTitle, siteUrl } from '@lib/metadata';
 import { themeColors, themeInitScript } from '@lib/theme';
-
-const siteDescription = '보던 영상 그대로, 자막만 내 방식대로. Play Plus와 WebSubtitle의 제품 소개, 설치와 사용 지원을 만나보세요.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'saramkim — 일상에서 쓰는 브라우저 도구',
+    default: siteTitle,
     template: '%s | saramkim',
   },
   description: siteDescription,
@@ -28,7 +26,7 @@ export const metadata: Metadata = {
     other: { 'naver-site-verification': '5cbeb6a183147dfcb62f46586b3778446cf87bfb' },
   },
   openGraph: {
-    title: 'saramkim — 일상에서 쓰는 브라우저 도구',
+    title: siteTitle,
     description: siteDescription,
     url: siteUrl,
     siteName: 'saramkim',
@@ -39,13 +37,13 @@ export const metadata: Metadata = {
         url: '/og.png',
         width: 1200,
         height: 630,
-        alt: 'saramkim — Play Plus & WebSubtitle',
+        alt: '김사람의 프로젝트와 글',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'saramkim — 일상에서 쓰는 브라우저 도구',
+    title: siteTitle,
     description: siteDescription,
     images: ['/og.png'],
   },
@@ -76,7 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className='min-h-screen'>
+      <body id='top' className='min-h-screen'>
         <div className='flex min-h-screen flex-col'>
           <Header />
           <main id='main-content' tabIndex={-1} className='grow'>

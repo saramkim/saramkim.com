@@ -12,7 +12,7 @@ const legacy = fromImportPlugin('minimatch');
 test('the minimatch advisory exception is confined to the unaffected legacy implementation', () => {
   const lock = fs.readFileSync(new URL('../yarn.lock', import.meta.url), 'utf8');
   const versions = [...lock.matchAll(/resolution: "minimatch@npm:([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(new Set(versions), new Set(['3.1.5', '11.0.3']));
+  assert.deepEqual(new Set(versions), new Set(['3.1.5', '11.0.12']));
   const source = fs.readFileSync(fromImportPlugin.resolve('minimatch'), 'utf8');
   assert.doesNotMatch(source, /firstPhasePreProcess|secondPhasePreProcess|optimizationLevel/);
   assert.equal(typeof legacy, 'function');
@@ -21,13 +21,20 @@ test('the minimatch advisory exception is confined to the unaffected legacy impl
 });
 
 test('modern minimatch bounds glob amplification and preserves normal matches', () => {
-  const pattern = Array(30).fill('**/../a/b').join('/');
-  const matcher = new modern.Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 });
-  assert.equal(matcher.set.length, 64);
+  const expand = count => new modern.Minimatch(Array(count).fill('**/../a/b').join('/'), {
+    optimizationLevel: 2,
+    braceExpandMax: 64,
+  });
+  assert.equal(expand(6).set.length, 64);
+  for (const count of [7, 30]) {
+    assert.throws(() => expand(count), { name: 'RangeError', message: /too many patterns/ });
+  }
   const large = new modern.Minimatch('{x,*}/{0..999}', { optimizationLevel: 2 });
-  assert.equal(large.set.length, 2000);
-  assert.equal(large.match('x/5'), true);
-  assert.equal(large.match('y/999'), true);
+  for (let i = 0; i < 1000; i++) {
+    assert.equal(large.match(`x/${i}`), true);
+    assert.equal(large.match(`y/${i}`), true);
+  }
+  assert.equal(large.match('y/1000'), false);
   assert.equal(large.match('.y/5'), false);
   assert.equal(modern.minimatch('app/blog/page.tsx', '**/*.tsx', { dot: true }), true);
 });

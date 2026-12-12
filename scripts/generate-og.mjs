@@ -15,6 +15,8 @@ const height = 630;
 const cards = [
   { source: 'scripts/og/default.html', output: 'public/og.png' },
   { source: 'scripts/og/play-plus.html', output: 'public/og/play-plus.png' },
+  { source: 'scripts/og/readmos.html', output: 'public/og/readmos.png' },
+  { source: 'scripts/og/websubtitle.html', output: 'public/og/websubtitle.png' },
 ];
 
 // blog slug -> lead image to crop. Add a line here when a post gets its own preview.
@@ -48,6 +50,10 @@ async function render(browser, { source, output }) {
     execFileSync(browser, [
       '--headless=new',
       '--disable-gpu',
+      '--disable-background-networking',
+      '--disable-extensions',
+      '--disable-sync',
+      '--no-first-run',
       '--hide-scrollbars',
       '--allow-file-access-from-files',
       '--force-device-scale-factor=1',
@@ -63,7 +69,8 @@ async function render(browser, { source, output }) {
     await sharp(raw).extract({ left: 0, top: 0, width, height }).png({ compressionLevel: 9, palette: true, quality: 92 }).toFile(target);
     console.log(`Rendered ${output}`);
   } finally {
-    fs.rmSync(profile, { recursive: true, force: true });
+    // Windows can keep the short-lived browser's cache locked just after exit.
+    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 });
   }
 }
 
@@ -72,6 +79,7 @@ for (const card of cards) {
   await render(browser, card);
 }
 
+if (process.argv.includes('--cards-only')) process.exit(0);
 const coverDirectory = path.join(root, 'public', 'og', 'blog');
 fs.mkdirSync(coverDirectory, { recursive: true });
 for (const [slug, source] of Object.entries(covers)) {

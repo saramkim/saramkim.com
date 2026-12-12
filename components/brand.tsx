@@ -1,9 +1,14 @@
 import Image from 'next/image';
 
 export function Wordmark() {
-  return <Image src='/brand/wordmark.svg' alt='saramkim' width={156} height={27} className='brand-light block h-auto w-[156px]' />;
+  return (
+    <span className='wordmark'>
+      <BrandIcon />
+      <Image src='/brand/wordmark.svg' alt='saramkim' width={122} height={21} className='brand-light' />
+    </span>
+  );
 }
 
 export function BrandIcon() {
-  return <Image src='/brand/icon.svg' alt='' width={128} height={128} className='brand-tile block h-full w-full' />;
+  return <Image src='/brand/icon.svg' alt='' width={112} height={96} className='brand-cat' />;
 }

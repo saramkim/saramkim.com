@@ -1,16 +1,17 @@
 # saramkim.com
 
-Play Plus와 WebSubtitle의 제품 발견·설치·사용 지원을 중심으로 운영하는 정적 사이트입니다. Next.js App Router, MDX, Tailwind CSS로 구성하며 빌드 결과는 `out/` 디렉터리에 생성됩니다.
+김사람의 프로젝트와 글을 모은 개인 사이트입니다. Next.js App Router, MDX, Tailwind CSS로 구성하며 빌드 결과는 `out/` 디렉터리에 생성됩니다.
 
 ## 페이지 역할
 
-- `/`: 제품 선택과 제품별 문의 진입점. WebSubtitle 사용 지원은 `websubtitle.com`으로 연결합니다.
-- `/play-plus`: 공개 기능에 한정한 제품 소개, 설치와 문의 안내입니다.
-- `/about`: 김사람이라는 이름의 유래와 두 제품을 만든 이야기를 소개하고, 제작 기록과 글 목록으로 연결합니다.
-- `/projects`, `/projects/[slug]`: 기존 제품 제작 사례입니다. `/blog`와 기존 글 주소도 유지합니다.
+- `/`에서 김사람을 소개하고 최근 프로젝트 세 개와 최신 글 세 편을 보여 줍니다. 프로젝트 그림과 제목을 누르면 바로 해당 서비스로 이동합니다. 기존 `#products`와 `#help` 링크는 프로젝트 목록과 하단 도움말로 연결됩니다.
+- `/projects`에서 Readmos, Play Plus, WebSubtitle의 제작 이야기와 서비스 링크를 볼 수 있습니다. `/projects/[slug]`에는 각 프로젝트의 제작 과정을 기록합니다.
+- `/blog`에서 글을 발행 연도별로 나열합니다. 기존 글 주소와 예전 블로그 링크를 유지합니다.
+- `/about`에서 김사람이라는 이름의 유래, 만드는 일과 쓰는 일을 소개합니다.
+- `/play-plus`에서 실제 보관함 화면과 기능을 소개하고 설치와 문의를 안내합니다.
 - `/play-plus/privacy`, `/worktrace`, `/worktrace/privacy`: 기존 정책과 OAuth 앱 안내입니다. 본문·주소·언어 앵커·관련 접근 경로를 보존합니다.
 
-Relay 안내와 개인정보처리방침은 사용 종료에 따라 제거했습니다. WebSubtitle 소개·도움말은 한국어 페이지로, 홈의 설치 링크는 Chrome 웹 스토어로 연결합니다.
+Readmos는 [공식 서재](https://readmos.com/)로, WebSubtitle 소개와 도움말은 [한국어 사이트](https://websubtitle.com/ko)로 연결합니다. 크롬 확장 프로그램 두 개의 설치 링크는 프로젝트 목록과 제작 이야기에서 제공합니다. 터치 중심 기기에서는 설치 링크를 숨깁니다.
 
 기본 사용법(`/play-plus/guide`)과 Play Plus 2.0 변경 안내(`/play-plus/updates/2.0`)는 일반 빌드에 포함되는 공개 페이지입니다. 제품 페이지에서 연결하며 sitemap에 포함하고 검색 색인을 허용합니다.
 
@@ -47,8 +48,8 @@ yarn dev
 ```mdx
 ---
 title: 글 제목
-date: 2026-07-29
-updated: 2026-07-29
+date: '2026-07-29'
+updated: '2026-07-29'
 excerpt: 목록과 검색 결과에 표시할 짧은 설명
 locale: ko
 ogImage: /og.png
@@ -61,19 +62,23 @@ ogImage: /og.png
 ---
 title: 프로젝트 이름
 description: 프로젝트를 한 문장으로 설명
-updated: 2026-07-29
+updated: '2026-07-29'
 locale: ko
 ogImage: /og.png
+meta: 웹 서비스
+websiteUrl: https://example.com/
 ---
 ```
 
 필수 필드나 날짜 형식이 잘못되면 빌드가 실패합니다. 이미지는 `public/` 아래에 두고 MDX에서는 `/images/example.webp`처럼 절대 경로로 참조합니다.
 
+프로젝트는 `updated` 내림차순으로 표시하고 같은 날짜에는 slug 순서로 정렬합니다. 각 프로젝트에는 `public/illustrations/{slug}.webp`에 투명 배경 삽화를 추가합니다. [디자인 가이드](DESIGN.md)와 [삽화 제작 기록](scripts/illustrations.md)을 참고하세요. `yarn og:generate --cards-only`는 블로그 표지를 유지하고 홈과 프로젝트의 소셜 미리보기만 생성합니다.
+
 ## 검증
 
 ### 로고와 파비콘
 
-`public/brand/wordmark.svg`는 글자를 패스로 만든 흑백 로고이며, `public/brand/icon.svg`는 같은 첫 글자 `s`를 사용합니다. 외부 폰트 없이 표시됩니다. 헤더·푸터는 `components/brand.tsx`의 공통 로고를 사용합니다.
+`public/brand/wordmark.svg`는 글자를 패스로 만든 흑백 로고이며, `public/brand/icon.svg`는 홈 삽화의 검은 고양이를 단순화한 아이콘입니다. 외부 폰트 없이 표시됩니다. 헤더·푸터는 `components/brand.tsx`의 공통 로고를 사용합니다.
 
 원본 패스는 `scripts/generate-brand.mjs`에서 관리합니다. 수정 후 `yarn brand:generate`로 SVG, 512px 사이트 아이콘, 180px Apple 아이콘, 16·32·48px 프레임이 포함된 favicon.ico를 함께 재생성합니다. PNG 변환에는 현재 Next.js 의존성으로 설치되는 `sharp`가 필요합니다. Next.js 파일 기반 메타데이터가 `app/`의 아이콘을 연결합니다.
 
@@ -92,7 +97,7 @@ Windows에서는 Turbopack의 PostCSS 자식 프로세스 소켓 연결이 종�
 
 의존성 검증은 `scripts/dependencies.test.mjs`에서 MDX의 인코딩된 언어 이름, glob 증폭 제한, ESLint의 React·접근성·import·TypeScript 진단을 검사합니다. `scripts/mdx.test.mjs`는 실제 콘텐츠 로더를 통해 잘못된 날짜 거부와 윤년·선택 필드 처리를 검증합니다.
 
-`minimatch` [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)의 버전 범위는 `<11.0.1` 전체를 포함하지만, 설명과 [공식 수정](https://github.com/isaacs/minimatch/commit/77a0f5c4b80bdc641c3c930a1d9edf5ad2db57f8)은 `optimizationLevel >= 2`의 `firstPhasePreProcess` / `secondPhasePreProcess`에 관한 것입니다. Next의 React/import 플러그인이 요구하는 3.1.5에는 이 알고리즘이 없습니다. 3.x의 callable API를 보존하고, 현대적인 API를 사용하는 ESLint·config-array·TypeScript 파서 경로만 11.0.3으로 고정했습니다. 테스트가 lockfile의 모든 minimatch 버전과 3.x 구현에 해당 알고리즘이 없음을 검사하므로, 예외가 새 취약 버전을 가리지 않도록 CI에서 테스트와 audit을 함께 실행해야 합니다.
+`minimatch` [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)의 버전 범위는 `<11.0.1` 전체를 포함하지만, 설명과 [공식 수정](https://github.com/isaacs/minimatch/commit/77a0f5c4b80bdc641c3c930a1d9edf5ad2db57f8)은 `optimizationLevel >= 2`의 `firstPhasePreProcess` / `secondPhasePreProcess`에 관한 것입니다. Next의 React/import 플러그인이 요구하는 3.1.5에는 이 알고리즘이 없습니다. 3.x의 callable API를 보존하고, 현대적인 API를 사용하는 ESLint·config-array·TypeScript 파서 경로만 11.0.12으로 고정했습니다. 테스트가 lockfile의 모든 minimatch 버전과 3.x 구현에 해당 알고리즘이 없음을 검사하므로, 예외가 새 취약 버전을 가리지 않도록 CI에서 테스트와 audit을 함께 실행해야 합니다.
 
 이 근거로 advisory ID `1244012`만 audit에서 제외합니다. 기존 `1124334`, `1240992` 예외는 현재 감사에서 보고되지 않아 제거했습니다. 새 권고나 의존성 변경 시 이 판단을 다시 검토합니다. `postcss-selector-parser`는 typography가 6.0.10을 정확히 요구하므로 같은 메이저의 수정 버전 6.1.5로 선택적 고정합니다.
 
@@ -100,7 +105,9 @@ ESLint 10을 사용하며 Next 16.4.3이 제공하는 React/import RuleContext �
 
 ## 배포
 
-`yarn build`는 정적 사이트를 `out/`에 내보냅니다. 현재 운영 도메인은 `https://www.saramkim.com`이며, 배포 플랫폼에는 다음 원칙을 적용합니다.
+`yarn build`는 정적 사이트를 `out/`에 내보냅니다. Windows에서는 Next.js 16.4.6이 일부 페이지 이동 데이터를 브라우저의 요청과 다른 경로에 저장합니다. `scripts/windows-export.mjs`가 빌드 후 해당 파일을 브라우저가 요청하는 이름으로도 복사합니다. 다른 운영체제에서는 적용하지 않습니다.
+
+현재 운영 도메인은 `https://www.saramkim.com`이며, 배포 플랫폼에는 다음 원칙을 적용합니다.
 
 - `www.saramkim.com`을 canonical 호스트로 사용합니다.
 - apex 도메인 `saramkim.com`은 www 호스트로 301 또는 308 영구 리디렉션합니다.
